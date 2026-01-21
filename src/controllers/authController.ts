@@ -16,6 +16,19 @@ export const register = async (req: Request, res: Response): Promise<void> => {
       return;
     }
 
+    // Email format validation
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(email)) {
+      res.status(400).json({ error: 'Invalid email format' });
+      return;
+    }
+
+    // Password length check
+    if (password.length < 6) {
+      res.status(400).json({ error: 'Password must be at least 6 characters' });
+      return;
+    }
+
     // Check if user exists
     const [existingUsers] = await pool.query<RowDataPacket[]>(
       'SELECT id FROM users WHERE email = ?',
