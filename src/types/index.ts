@@ -9,3 +9,13 @@ export interface UserRegistration {
   email: string;
   password: string;
 }
+
+export interface UserLogin {
+  email: string;
+  password: string;
+}
+
+export interface JWTPayload {
+  userId: number;
+  email: string;
+}
