@@ -2,6 +2,7 @@ import express, { Application, Request, Response } from 'express';
 import cors from 'cors';
 import dotenv from 'dotenv';
 import authRoutes from './routes/authRoutes';
+import articleRoutes from './routes/articleRoutes';
 
 dotenv.config();
 
@@ -15,6 +16,7 @@ app.use(express.urlencoded({ extended: true }));
 
 // Routes
 app.use('/auth', authRoutes);
+app.use('/articles', articleRoutes);
 
 // Test endpoint
 app.get('/', (req: Request, res: Response) => {
@@ -22,7 +24,9 @@ app.get('/', (req: Request, res: Response) => {
     message: 'News Platform API',
     endpoints: {
       register: 'POST /auth/register',
-      login: 'POST /auth/login'
+      login: 'POST /auth/login',
+      getArticles: 'GET /articles',
+      createArticle: 'POST /articles (auth required)'
     }
   });
 });
