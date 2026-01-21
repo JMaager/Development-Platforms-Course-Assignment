@@ -18,7 +18,13 @@ app.use('/auth', authRoutes);
 
 // Test endpoint
 app.get('/', (req: Request, res: Response) => {
-  res.json({ message: 'News Platform API' });
+  res.json({ 
+    message: 'News Platform API',
+    endpoints: {
+      register: 'POST /auth/register',
+      login: 'POST /auth/login'
+    }
+  });
 });
 
 app.listen(PORT, () => {
