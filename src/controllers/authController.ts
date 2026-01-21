@@ -91,8 +91,21 @@ export const login = async (req: Request, res: Response): Promise<void> => {
       return;
     }
 
+    // Generate JWT token
+    const secret = process.env.JWT_SECRET;
+    if (!secret) {
+      throw new Error('JWT_SECRET not configured');
+    }
+
+    const token = jwt.sign(
+      { userId: user.id, email: user.email },
+      secret,
+      { expiresIn: '24h' }
+    );
+
     res.json({
       message: 'Login successful',
+      token,
       user: {
         id: user.id,
         email: user.email
