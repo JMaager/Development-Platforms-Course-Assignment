@@ -26,7 +26,7 @@ export const register = async (req: Request, res: Response): Promise<void> => {
 
     // Password length check
     if (password.length < 6) {
-      res.status(400).json({ error: 'Password must be at least 6 characters' });
+      res.status(400).json({ error: 'Password must be at least 6 characters long' });
       return;
     }
 
@@ -37,7 +37,7 @@ export const register = async (req: Request, res: Response): Promise<void> => {
     );
 
     if (existingUsers.length > 0) {
-      res.status(409).json({ error: 'User already exists' });
+      res.status(409).json({ error: 'User with this email already exists' });
       return;
     }
 
