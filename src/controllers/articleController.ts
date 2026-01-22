@@ -43,12 +43,17 @@ export const createArticle = async (req: AuthenticatedRequest, res: Response): P
     }
 
     if (title.trim().length < 3) {
-      res.status(400).json({ error: 'Title must be at least 3 characters' });
+      res.status(400).json({ error: 'Title must be at least 3 characters long' });
       return;
     }
 
     if (body.trim().length < 10) {
-      res.status(400).json({ error: 'Body must be at least 10 characters' });
+      res.status(400).json({ error: 'Body must be at least 10 characters long' });
+      return;
+    }
+
+    if (category.trim().length < 2) {
+      res.status(400).json({ error: 'Category must be at least 2 characters long' });
       return;
     }
 
