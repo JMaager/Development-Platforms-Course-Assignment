@@ -4,6 +4,7 @@ import jwt from 'jsonwebtoken';
 import pool from '../config/database';
 import { UserRegistration, UserLogin, User } from '../types';
 import { RowDataPacket, ResultSetHeader } from 'mysql2';
+import { validateEmail, validatePassword, validateRequired } from '../utils/validation';
 
 const SALT_ROUNDS = 10;
 
@@ -12,20 +13,20 @@ export const register = async (req: Request, res: Response): Promise<void> => {
     const { email, password }: UserRegistration = req.body;
 
     // Basic validation
-    if (!email || !password) {
-      res.status(400).json({ error: 'Email and password are required' });
+    const requiredError = validateRequired({ email, password });
+    if (requiredError) {
+      res.status(400).json({ error: requiredError });
       return;
     }
 
     // Email format validation
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailRegex.test(email)) {
+    if (!validateEmail(email)) {
       res.status(400).json({ error: 'Invalid email format' });
       return;
     }
 
     // Password length check
-    if (password.length < 6) {
+    if (!validatePassword(password)) {
       res.status(400).json({ error: 'Password must be at least 6 characters long' });
       return;
     }
@@ -65,8 +66,9 @@ export const login = async (req: Request, res: Response): Promise<void> => {
     const { email, password }: UserLogin = req.body;
 
     // Validation
-    if (!email || !password) {
-      res.status(400).json({ error: 'Email and password are required' });
+    const requiredError = validateRequired({ email, password });
+    if (requiredError) {
+      res.status(400).json({ error: requiredError });
       return;
     }
 
