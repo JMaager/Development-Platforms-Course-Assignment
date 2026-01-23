@@ -77,3 +77,108 @@ npm start
 ```
 
 The server will start on `http://localhost:3000`
+
+## API Endpoints
+
+### Authentication
+
+#### Register a New User
+```
+POST /auth/register
+```
+
+**Request Body:**
+```json
+{
+  "email": "user@example.com",
+  "password": "password123"
+}
+```
+
+**Response (201):**
+```json
+{
+  "message": "User registered successfully",
+  "userId": 1
+}
+```
+
+#### Login
+```
+POST /auth/login
+```
+
+**Request Body:**
+```json
+{
+  "email": "user@example.com",
+  "password": "password123"
+}
+```
+
+**Response (200):**
+```json
+{
+  "message": "Login successful",
+  "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
+  "user": {
+    "id": 1,
+    "email": "user@example.com"
+  }
+}
+```
+
+### Articles
+
+#### Get All Articles (Public)
+```
+GET /articles
+```
+
+**Response (200):**
+```json
+{
+  "articles": [
+    {
+      "id": 1,
+      "title": "Article Title",
+      "body": "Article content...",
+      "category": "Technology",
+      "created_at": "2026-01-23T10:30:00.000Z",
+      "submitted_by": 1,
+      "submitter_email": "user@example.com"
+    }
+  ]
+}
+```
+
+#### Create Article (Protected)
+```
+POST /articles
+Authorization: Bearer <JWT_TOKEN>
+```
+
+**Request Body:**
+```json
+{
+  "title": "My Article Title",
+  "body": "This is the article content...",
+  "category": "Technology"
+}
+```
+
+**Response (201):**
+```json
+{
+  "message": "Article created successfully",
+  "article": {
+    "id": 1,
+    "title": "My Article Title",
+    "body": "This is the article content...",
+    "category": "Technology",
+    "created_at": "2026-01-23T10:30:00.000Z",
+    "submitted_by": 1,
+    "submitter_email": "user@example.com"
+  }
+}
+```
